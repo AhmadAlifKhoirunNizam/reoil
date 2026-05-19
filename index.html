@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReOil.id - Ubah Jelantah Jadi Saldo Digital</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-white text-[#1A1A1A] antialiased overflow-x-hidden">
+
+    <div id="landingPage" class="block">
+        <header class="absolute top-0 left-0 right-0 z-50 transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex items-center justify-between">
+                <div class="text-2xl font-bold text-[#2E7D32] tracking-tight">
+                    Re<span class="text-[#CCFF00]">Oil</span>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8 text-sm font-medium text-white/90">
+                    <a href="#" class="hover:text-white transition">Beranda</a>
+                    <a href="#why-us" class="hover:text-white transition">Cara Kerja</a>
+                    <a href="#tracker" class="hover:text-white transition">Lokasi Box</a>
+                    <a href="#about" class="hover:text-white transition">Tentang Kami</a>
+                </nav>
+
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <button onclick="openAuthModal('login')" class="text-white/90 hover:text-white text-xs sm:text-sm font-medium transition cursor-pointer">
+                        Masuk
+                    </button>
+                    <a href="#tracker" class="bg-[#CCFF00] text-black font-semibold text-xs sm:text-sm px-4 sm:px-6 py-2 sm:py-2.5 rounded-full hover:bg-[#b5e600] transition shadow-md">
+                        Mulai Setor
+                    </a>
+                    <button onclick="toggleLandingMobileMenu()" class="md:hidden text-white focus:outline-none cursor-pointer p-1">
+                        <svg id="landingMenuIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="landingMobileMenu" class="hidden md:hidden bg-[#111111]/95 backdrop-blur-lg border-b border-white/10 px-6 py-4 space-y-3 text-center transition-all duration-300">
+                <a href="#" onclick="toggleLandingMobileMenu()" class="block text-sm text-white/90 hover:text-[#CCFF00] py-2">Beranda</a>
+                <a href="#why-us" onclick="toggleLandingMobileMenu()" class="block text-sm text-white/90 hover:text-[#CCFF00] py-2">Cara Kerja</a>
+                <a href="#tracker" onclick="toggleLandingMobileMenu()" class="block text-sm text-white/90 hover:text-[#CCFF00] py-2">Lokasi Box</a>
+                <a href="#about" onclick="toggleLandingMobileMenu()" class="block text-sm text-white/90 hover:text-[#CCFF00] py-2">Tentang Kami</a>
+            </div>
+        </header>
+
+        <section class="relative min-h-screen pt-24 pb-12 flex items-center justify-center bg-cover bg-center bg-no-repeat" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center text-white my-auto">
+                <h1 data-aos="fade-up" data-aos-duration="1000" class="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-4 sm:mb-6">
+                    Ubah Minyak Jelantah Jadi Saldo Digital, Selamatkan Lingkungan!
+                </h1>
+                <p data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" class="text-sm sm:text-base md:text-lg text-white/80 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
+                    ReOil membantu kamu mengelola limbah minyak dapur rumah tangga dengan mudah melalui Smart Drop Box berbasis IoT. Setor jelantahmu, kumpulkan poinnya, dan cairkan jadi uang tunai secara instan.
+                </p>
+                <div data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000" class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 max-w-sm sm:max-w-none mx-auto">
+                    <a href="#tracker" class="bg-[#CCFF00] text-black font-semibold px-6 sm:px-8 py-3 rounded-full hover:bg-[#b5e600] transition text-sm sm:text-base shadow-lg inline-block text-center">
+                        Cari Drop Box Terdekat
+                    </a>
+                    <button onclick="openAuthModal('register')" class="border border-white/40 backdrop-blur-xs text-white font-semibold px-6 sm:px-8 py-3 rounded-full hover:bg-white/10 transition text-sm sm:text-base inline-block cursor-pointer text-center">
+                        Daftar Akun Warga
+                    </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-12 sm:mt-16 max-w-md sm:max-w-xl mx-auto px-2">
+                    <div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl p-4 flex items-center space-x-4 w-full">
+                        <div class="p-2 bg-[#CCFF00]/20 rounded-xl shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#CCFF00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-[10px] sm:text-xs text-white/60 font-medium">IoT Drop Box</p>
+                            <p class="text-xs sm:text-sm font-semibold">Smart Scanning & Weighing</p>
+                        </div>
+                    </div>
+                    <div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl p-4 flex items-center space-x-4 w-full">
+                        <div class="flex -space-x-2 shrink-0">
+                            <img class="w-8 h-8 rounded-full border-2 border-white/20" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="">
+                            <img class="w-8 h-8 rounded-full border-2 border-white/20" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="">
+                        </div>
+                        <div class="text-left">
+                            <p class="text-[10px] sm:text-xs text-white/60 font-medium">Partisipasi Warga</p>
+                            <p class="text-xs sm:text-sm font-semibold">1000+ Rumah Tangga</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-us" class="py-16 sm:py-24 bg-gray-50 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:grid-cols-3 items-center">
+                    <div data-aos="fade-right" class="lg:col-span-1 text-center lg:text-left">
+                        <span class="bg-[#CCFF00]/20 text-[#2E7D32] font-semibold text-xs px-3 py-1 rounded-md uppercase tracking-wider">Tentang Kami</span>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mt-3 tracking-tight">Mengapa Harus ReOil?</h2>
+                        <p class="text-gray-500 mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed">Kami hadir membawa solusi teknologi berkelanjutan demi menjaga bumi dari pencemaran limbah domestik.</p>
+                    </div>
+                    <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 flex flex-col justify-between hover:scale-105 transition-all duration-300">
+                            <div>
+                                <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center font-bold mb-4">!</div>
+                                <h3 class="font-bold text-lg mb-2">Ancaman Lingkungan</h3>
+                                <p class="text-gray-500 text-sm leading-relaxed">Membuang minyak jelantah ke selokan menyumbat saluran air dan mencemari air bersih.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 flex flex-col justify-between hover:scale-105 transition-all duration-300">
+                            <div>
+                                <div class="w-10 h-10 bg-green-50 text-green-600 rounded-xl flex items-center justify-center font-bold mb-4">✓</div>
+                                <h3 class="font-bold text-lg mb-2">Praktis & Untung</h3>
+                                <p class="text-gray-500 text-sm leading-relaxed">Mengubah limbah rumah tangga langsung menjadi sumber pendapatan digital baru yang instan.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 flex flex-col justify-between hover:scale-105 transition-all duration-300 sm:col-span-2 md:col-span-1">
+                            <div>
+                                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center font-bold mb-4">⚙</div>
+                                <h3 class="font-bold text-lg mb-2">Smart Drop Box</h3>
+                                <p class="text-gray-500 text-sm leading-relaxed">Tempat sampah pintar dengan sensor load-cell untuk timbangan akurat secara real-time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-16 tracking-tight">3 Langkah Mudah Setor Jelantah</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <div class="bg-gray-50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between group hover:shadow-lg transition duration-300 relative overflow-hidden">
+                        <div>
+                            <span class="text-4xl sm:text-5xl font-bold text-[#CCFF00] block mb-4 sm:mb-6">01</span>
+                            <h3 class="text-lg sm:text-xl font-bold mb-2.5">Cek Kapasitas Box</h3>
+                            <p class="text-gray-500 text-xs sm:text-sm leading-relaxed">Buka website ReOil untuk melihat peta lokasi dan memastikan kapasitas Smart Drop Box di dekatmu masih tersedia.</p>
+                        </div>
+                        <div class="mt-6 flex justify-end">
+                            <div class="w-8 h-8 sm:w-10 h-8 sm:h-10 bg-white rounded-full flex items-center justify-center text-gray-400 group-hover:bg-[#CCFF00] group-hover:text-black transition duration-300 text-xs sm:text-sm">↗</div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between group hover:shadow-lg transition duration-300 relative overflow-hidden">
+                        <div>
+                            <span class="text-4xl sm:text-5xl font-bold text-[#CCFF00] block mb-4 sm:mb-6">02</span>
+                            <h3 class="text-lg sm:text-xl font-bold mb-2.5">Scan & Tuang</h3>
+                            <p class="text-gray-500 text-xs sm:text-sm leading-relaxed">Datang ke lokasi Box, lakukan Scan QR Code dari website untuk membuka katup pengaman otomatis, lalu tuangkan minyakmu.</p>
+                        </div>
+                        <div class="mt-6 flex justify-end">
+                            <div class="w-8 h-8 sm:w-10 h-8 sm:h-10 bg-white rounded-full flex items-center justify-center text-gray-400 group-hover:bg-[#CCFF00] group-hover:text-black transition duration-300 text-xs sm:text-sm">↗</div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between group hover:shadow-lg transition duration-300 relative overflow-hidden">
+                        <div>
+                            <span class="text-4xl sm:text-5xl font-bold text-[#CCFF00] block mb-4 sm:mb-6">03</span>
+                            <h3 class="text-lg sm:text-xl font-bold mb-2.5">Klaim Poinmu</h3>
+                            <p class="text-gray-500 text-xs sm:text-sm leading-relaxed">Sensor timbangan pada Box menghitung berat secara otomatis, mengirim data ke web, dan poin masuk akun!</p>
+                        </div>
+                        <div class="mt-6 flex justify-end">
+                            <div class="w-8 h-8 sm:w-10 h-8 sm:h-10 bg-white rounded-full flex items-center justify-center text-gray-400 group-hover:bg-[#CCFF00] group-hover:text-black transition duration-300 text-xs sm:text-sm">↗</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tracker" class="py-16 sm:py-24 bg-gray-50 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <h2 class="text-2xl sm:text-3xl font-bold mb-10 tracking-tight text-center md:text-left text-[#1E293B]">
+                    Pantau Kapasitas Smart Drop Box Hari Ini
+                </h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:grid-cols-2 lg:gap-12">
+                    <div class="rounded-2xl overflow-hidden border border-gray-200 h-[280px] sm:h-[350px] relative shadow-sm">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15830.491295988588!2d111.87413695!3d-7.16370425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e77821612457fb7%3A0x3027bf6650db070!2sKec.%20Bojonegoro%2C%20Kabupaten%20Bojonegoro%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1715950000000!5m2!1sid!2sid" 
+                            class="w-full h-full border-0" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <div class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/90 backdrop-blur-md text-[10px] sm:text-xs font-bold px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl shadow-sm text-slate-800 flex items-center gap-1.5 border border-slate-100">
+                            <span class="flex h-2 w-2 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            <span>📡 Sensor Ultrasonik Online</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 flex flex-col justify-center">
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-gray-100 shadow-xs">
+                            <div class="flex justify-between items-center mb-2 gap-2">
+                                <span class="font-bold text-xs sm:text-sm md:text-base text-slate-800 truncate">ReOil Box - Balai RW 03</span>
+                                <span class="inline-flex items-center text-[10px] sm:text-xs bg-green-50 text-green-700 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-semibold shrink-0">
+                                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-1.5 animate-pulse"></span> Ready
+                                </span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 42%"></div>
+                            </div>
+                            <div class="text-right text-[10px] sm:text-xs text-gray-400 mt-1">Kapasitas Tangki: <span class="font-bold text-slate-600">42%</span></div>
+                        </div>
+                        
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-gray-100 shadow-xs">
+                            <div class="flex justify-between items-center mb-2 gap-2">
+                                <span class="font-bold text-xs sm:text-sm md:text-base text-slate-800 truncate">ReOil Box - Halaman Indomaret</span>
+                                <span class="inline-flex items-center text-[10px] sm:text-xs bg-green-50 text-green-700 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-semibold shrink-0">
+                                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-1.5 animate-pulse"></span> Ready
+                                </span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 15%"></div>
+                            </div>
+                            <div class="text-right text-[10px] sm:text-xs text-gray-400 mt-1">Kapasitas Tangki: <span class="font-bold text-slate-600">15%</span></div>
+                        </div>
+                        
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-gray-100 shadow-xs opacity-75">
+                            <div class="flex justify-between items-center mb-2 gap-2">
+                                <span class="font-bold text-xs sm:text-sm md:text-base text-gray-400 line-through truncate">ReOil Box - Alun-Alun Kota</span>
+                                <span class="inline-flex items-center text-[10px] sm:text-xs bg-red-50 text-red-700 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-semibold shrink-0">
+                                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full mr-1.5"></span> Full / Maintenance
+                                </span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-red-500 h-2 rounded-full" style="width: 98%"></div>
+                            </div>
+                            <div class="text-right text-[10px] sm:text-xs text-gray-400 mt-1">Kapasitas Tangki: <span class="font-bold text-red-500">98%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-[#111111] text-white pt-12 sm:pt-16 pb-8 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div class="space-y-4">
+                    <div class="text-2xl font-bold text-[#2E7D32] tracking-tight">Re<span class="text-[#CCFF00]">Oil</span></div>
+                    <p class="text-xs text-gray-400 leading-relaxed max-w-xs">Pelopor pengumpulan limbah minyak jelantah berbasis ekosistem IoT.</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-[#CCFF00] uppercase tracking-wider mb-4">Tautan Pintar</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Beranda Utama</a></li>
+                        <li><a href="#why-us" class="hover:text-white transition">Fitur Unggulan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">Teknologi</h4>
+                    <ul class="space-y-2 text-xs text-gray-500">
+                        <li>• NodeMCU ESP32 Kontroler</li>
+                        <li>• Sensor Berat Load-Cell</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-[#CCFF00] uppercase tracking-wider mb-4">Informasi Projek</h4>
+                    <div class="inline-block bg-white/5 border border-white/10 rounded-lg p-2.5 text-[11px] text-gray-400 w-full">
+                        📍 <strong>Kampus Pusat</strong><br>Prodi Teknik Informatika
+                    </div>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-gray-500 text-center sm:text-left">
+                <div>© 2026 ReOil.id. All rights reserved.</div>
+                <div>Status Server: <span class="text-[#CCFF00] font-bold animate-pulse">● Online</span></div>
+            </div>
+        </footer>
+    </div>
+
+
+    <div id="dashboardPage" class="hidden min-h-screen bg-[#F8FAFC] flex flex-col lg:flex-row pb-20 lg:pb-0">
+        
+        <div class="lg:hidden w-full bg-[#0F172A] text-white p-4 flex justify-between items-center sticky top-0 z-50 shadow-sm">
+            <div class="text-xl font-bold tracking-tight">
+                <span class="text-[#2E7D32]">Re</span><span class="text-[#CCFF00]">Oil</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                <span class="text-xs text-slate-400 font-medium">Warga Aktif</span>
+            </div>
+        </div>
+
+        <aside id="desktopSidebar" class="hidden lg:flex w-66 bg-[#0F172A] text-white flex-col justify-between p-6 shrink-0 shadow-2xl sticky top-0 h-screen z-40">
+            <div class="space-y-8">
+                <div class="border-b border-slate-800 pb-5">
+                    <div class="text-2xl font-bold tracking-tight text-white flex items-center">
+                        <span class="text-[#2E7D32]">Re</span><span class="text-[#CCFF00]">Oil</span>
+                    </div>
+                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest block mt-1">Dashboard Warga</span>
+                </div>
+                
+                <nav class="space-y-1.5 text-sm">
+                    <a href="#" class="flex items-center space-x-3 bg-white/10 text-[#CCFF00] px-4 py-3 rounded-xl font-medium transition duration-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                        <span>Ringkasan</span>
+                    </a>
+                    <a href="#" onclick="alert('Fitur Koneksi IoT Smart Box');" class="flex items-center space-x-3 text-slate-400 hover:bg-white/5 hover:text-white px-4 py-3 rounded-xl transition duration-200 group">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 14h.01M14 7h.01M7 7h.01M3 14h3v3H3v-3zm11 3h3v3h-3v-3z"/></svg>
+                        <span>Setor QR</span>
+                    </a>
+                    <a href="#" onclick="alert('Membuka Fitur Riwayat Lengkap');" class="flex items-center space-x-3 text-slate-400 hover:bg-white/5 hover:text-white px-4 py-3 rounded-xl transition duration-200 group">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Riwayat</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="border-t border-slate-800 pt-5 flex flex-col gap-4">
+                <div class="flex items-center space-x-3 bg-slate-900/50 p-2.5 rounded-xl border border-slate-800/60">
+                    <img class="w-9 h-9 rounded-full object-cover ring-2 ring-[#CCFF00]/30" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Siti">
+                    <div>
+                        <p class="text-xs font-semibold text-white tracking-wide">Siti Aminah</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Premium</p>
+                    </div>
+                </div>
+                <button onclick="logout();" class="w-full bg-rose-500/10 hover:bg-rose-600 text-rose-400 hover:text-white text-xs font-semibold py-2.5 rounded-xl transition duration-200 flex items-center justify-center space-x-2 cursor-pointer">
+                    <span>Keluar Sistem</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 w-full max-w-md mx-auto lg:max-w-7xl p-4 sm:p-6 md:p-8 transition-all duration-300">
+            
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h2 class="text-lg sm:text-2xl font-bold text-[#1E293B] tracking-tight">Hai, Siti! 👋</h2>
+                    <p class="text-[11px] sm:text-sm text-slate-500 mt-0.5">Berikut status setoran minyakmu.</p>
+                </div>
+                <div class="flex items-center space-x-1.5 text-[10px] bg-white text-slate-600 font-bold px-3 py-2 rounded-xl shadow-xs border border-slate-100">
+                    <span class="text-emerald-600">17 Mei 2026</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-xs flex flex-col justify-between">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Saldo Digital</span>
+                        <span class="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg text-xs font-bold">IDR</span>
+                    </div>
+                    <div class="mb-4">
+                        <h3 class="text-2xl font-bold tracking-tight text-slate-800">Rp 125.000</h3>
+                    </div>
+                    <button onclick="alert('Proses penarikan ke Dompet Digital...')" class="w-full bg-[#CCFF00] hover:bg-[#b5e600] text-slate-900 font-bold text-xs py-2.5 rounded-xl transition duration-200 shadow-sm flex items-center justify-center space-x-1.5 cursor-pointer">
+                        <span>Tarik Saldo Instan</span>
+                    </button>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-xs">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Minyak Disetor</span>
+                        <span class="p-1.5 bg-amber-50 text-amber-600 rounded-lg text-xs font-bold">Liter</span>
+                    </div>
+                    <h3 class="text-2xl font-bold tracking-tight text-slate-800">14,5 <span class="text-xs text-slate-400 font-medium">Liter</span></h3>
+                    <div class="mt-4 flex items-center space-x-1 text-[10px] text-slate-400 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                        <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping"></span>
+                        <span class="truncate">Terverifikasi otomatis via IoT</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-xs flex flex-col justify-between md:col-span-2 lg:col-span-1">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Dampak Ekologi</span>
+                        <span class="p-1.5 bg-blue-50 text-blue-600 rounded-lg text-xs font-bold">Eco</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-600">14.500 L Air</h3>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Telah berhasil kamu selamatkan</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs lg:col-span-2">
+                    <h4 class="font-bold text-xs text-[#1E293B] mb-4 uppercase tracking-wider">Grafik Setoran</h4>
+                    <div class="h-[180px] w-full">
+                        <canvas id="analyticsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-xs lg:col-span-1">
+                    <h4 class="font-bold text-xs text-[#1E293B] mb-4 uppercase tracking-wider">Status Drop Box</h4>
+                    <div class="space-y-3">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 flex justify-between items-center">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">Balai RW 03</p>
+                                <p class="text-[10px] text-slate-400">Jarak: 300m</p>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md">42% Slot</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 flex justify-between items-center">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">Indomaret Utama</p>
+                                <p class="text-[10px] text-slate-400">Jarak: 1,2 km</p>
+                            </div>
+                            <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded-md">15% Slot</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-xs overflow-hidden mb-4">
+                <div class="p-4 border-b border-slate-100">
+                    <h4 class="font-bold text-xs text-[#1E293B] uppercase tracking-wider">Aktivitas Terbaru</h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-[11px] min-w-[400px]">
+                        <tbody class="divide-y divide-slate-50 text-slate-600">
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="p-3.5 font-bold text-slate-800">17 Mei 2026</td>
+                                <td class="p-3.5"><span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md font-bold text-[10px]">SETOR 2.5L</span></td>
+                                <td class="p-3.5 text-right font-bold text-emerald-600">+Rp 25k</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="p-3.5 font-bold text-slate-800">12 Mei 2026</td>
+                                <td class="p-3.5"><span class="bg-rose-50 text-rose-700 px-2 py-0.5 rounded-md font-bold text-[10px]">TARIK</span></td>
+                                <td class="p-3.5 text-right font-bold text-rose-600">-Rp 50k</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-[#0F172A]/95 backdrop-blur-md border-t border-slate-800 px-4 py-2 flex justify-around items-center z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.15)] rounded-t-2xl">
+            <a href="#" class="flex flex-col items-center space-y-0.5 text-[#CCFF00] p-1.5 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                <span class="text-[10px] font-medium tracking-wide">Ringkasan</span>
+            </a>
+            
+            <button onclick="alert('Membuka Kamera Scan QR Code Smart Box IoT!')" class="flex flex-col items-center -mt-6 bg-[#2E7D32] hover:bg-[#225c25] text-white p-3.5 rounded-full shadow-lg border-4 border-[#F8FAFC] transition cursor-pointer transform active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4M4 12h3m10 0h3M7 4h10M4 20h16"/></svg>
+            </button>
+            
+            <button onclick="logout();" class="flex flex-col items-center space-y-0.5 text-slate-400 hover:text-rose-400 p-1.5 transition cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7"/></svg>
+                <span class="text-[10px] font-medium tracking-wide">Keluar</span>
+            </button>
+        </div>
+
+    </div>
+
+    <div id="authModal" class="fixed inset-0 z-100 hidden bg-black/60 backdrop-blur-md items-center justify-center p-4 transition-all duration-300 opacity-0">
+        <div class="bg-white w-full max-w-sm sm:max-w-md rounded-2xl shadow-2xl border border-gray-100 overflow-hidden transform scale-95 transition-all duration-300">
+            <div class="flex border-b border-gray-100 bg-gray-50/50">
+                <button id="loginTabBtn" onclick="switchTab('login')" class="flex-1 py-4 text-center font-bold text-sm border-b-2 border-[#2E7D32] text-[#2E7D32] cursor-pointer">Masuk Akun</button>
+                <button id="registerTabBtn" onclick="switchTab('register')" class="flex-1 py-4 text-center font-bold text-sm border-b-2 border-transparent text-gray-400 hover:text-gray-600 cursor-pointer">Daftar Baru</button>
+            </div>
+            <div class="p-5 sm:p-8 relative">
+                <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-medium text-lg cursor-pointer">✕</button>
+                
+                <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div class="text-center mb-1">
+                        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-800">Selamat Datang Kembali</h3>
+                        <p class="text-xs text-gray-400 mt-1">Masukkan email akun warga ReOil milikmu</p>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1">Alamat Email</label>
+                        <input type="email" value="siti@warga.com" placeholder="nama@email.com" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#2E7D32] bg-slate-50 focus:bg-white transition text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1">Kata Sandi</label>
+                        <input type="password" value="12345678" placeholder="••••••••" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#2E7D32] bg-slate-50 focus:bg-white transition text-slate-800">
+                    </div>
+                    <button type="submit" class="w-full mt-2 bg-[#CCFF00] text-black font-bold text-sm py-3 rounded-xl hover:bg-[#b5e600] transition shadow-md cursor-pointer">Masuk Sekarang</button>
+                </form>
+
+                <form id="registerForm" onsubmit="event.preventDefault(); alert('Simulasi Pendaftaran Berhasil!'); switchTab('login');" class="space-y-3.5 hidden">
+                    <div class="text-center mb-1">
+                        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-800">Mulai Aksi Hijaumu</h3>
+                        <p class="text-xs text-slate-400 mt-1">Buat akun ReOil untuk mulai menukarkan minyak.</p>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1">Nama Lengkap</label>
+                        <input type="text" placeholder="Masukkan nama sesuai KTP" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#2E7D32] bg-slate-50 focus:bg-white transition text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1">Alamat Email</label>
+                        <input type="email" placeholder="contoh@email.com" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#2E7D32] bg-slate-50 focus:bg-white transition text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1">Password</label>
+                        <input type="password" placeholder="Minimal 8 karakter" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#2E7D32] bg-slate-50 focus:bg-white transition text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1">Konfirmasi Password</label>
+                        <input type="password" placeholder="Ulangi password Anda" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#2E7D32] bg-slate-50 focus:bg-white transition text-slate-800">
+                    </div>
+                    <button type="submit" class="w-full mt-3 bg-[#2E7D32] text-white font-bold text-sm py-3 rounded-xl hover:bg-[#225c25] transition cursor-pointer shadow-md">Daftar Akun Warga</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 1. Inisialisasi awal AOS (Animasi Scroll)
+        function initAOS() {
+            AOS.init({ 
+                once: true, 
+                duration: 800,
+                disable: false
+            });
+        }
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            initAOS();
+        });
+
+        // 2. Control Landing Page Mobile Dropdown Menu Navbar
+        function toggleLandingMobileMenu() {
+            const menu = document.getElementById('landingMobileMenu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // 3. Kontrol Transparansi Navbar Landing Page Saat di-Scroll
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-[#111111]/95', 'backdrop-blur-md', 'shadow-lg', 'py-3');
+                header.classList.remove('absolute', 'py-6');
+                header.classList.add('fixed');
+            } else {
+                header.classList.remove('bg-[#111111]/95', 'backdrop-blur-md', 'shadow-lg', 'fixed', 'py-3');
+                header.classList.add('absolute', 'py-6');
+            }
+        });
+
+        // 4. Modal Autentikasi Control
+        const modal = document.getElementById('authModal');
+        const modalContent = modal.querySelector('div');
+
+        function openAuthModal(targetTab) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => { 
+                modal.classList.remove('opacity-0'); 
+                modalContent.classList.remove('scale-95'); 
+            }, 10);
+            switchTab(targetTab);
+        }
+
+        function closeAuthModal() {
+            modal.classList.add('opacity-0'); 
+            modalContent.classList.add('scale-95');
+            setTimeout(() => { 
+                modal.classList.remove('flex'); 
+                modal.classList.add('hidden'); 
+            }, 300);
+        }
+
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginTabBtn = document.getElementById('loginTabBtn');
+            const registerTabBtn = document.getElementById('registerTabBtn');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden'); 
+                registerForm.classList.add('hidden');
+                loginTabBtn.className = "flex-1 py-4 text-center font-bold text-sm border-b-2 border-[#2E7D32] text-[#2E7D32] cursor-pointer z-50";
+                registerTabBtn.className = "flex-1 py-4 text-center font-bold text-sm border-b-2 border-gray-100 text-gray-400 hover:text-gray-600 cursor-pointer z-50";
+            } else if (tab === 'register') {
+                registerForm.classList.remove('hidden'); 
+                loginForm.classList.add('hidden');
+                registerTabBtn.className = "flex-1 py-4 text-center font-bold text-sm border-b-2 border-[#2E7D32] text-[#2E7D32] cursor-pointer z-50";
+                loginTabBtn.className = "flex-1 py-4 text-center font-bold text-sm border-b-2 border-gray-100 text-gray-400 hover:text-gray-600 cursor-pointer z-50";
+            }
+        }
+
+        // 5. Dashboard Mobile Sidebar Navigation Hamburger Control
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebarMenu');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const hamIcon = document.getElementById('hamburgerIcon');
+            const closeIcon = document.getElementById('closeIcon');
+            
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+                hamIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                closeMobileSidebar();
+            }
+        }
+
+        function closeMobileSidebar() {
+            const sidebar = document.getElementById('sidebarMenu');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const hamIcon = document.getElementById('hamburgerIcon');
+            const closeIcon = document.getElementById('closeIcon');
+            
+            if(sidebar) { sidebar.classList.add('-translate-x-full'); }
+            if(backdrop) { backdrop.classList.add('hidden'); }
+            if(hamIcon) { hamIcon.classList.remove('hidden'); }
+            if(closeIcon) { closeIcon.classList.add('hidden'); }
+        }
+
+        // 6. TRANSISI AKSI INTERAKTIF: LOGIN & LOGOUT ACTION
+        const landingPage = document.getElementById('landingPage');
+        const dashboardPage = document.getElementById('dashboardPage');
+        let analyticsChartInstance = null;
+
+        function handleLogin(e) {
+            e.preventDefault();
+            closeAuthModal();
+            
+            landingPage.classList.remove('block');
+            landingPage.classList.add('hidden');
+            dashboardPage.classList.remove('hidden');
+            // Ganti flex-col pada mobile, lg:flex-row pada desktop melalui CSS Tailwind class di elemen
+            
+            window.scrollTo(0, 0);
+            setTimeout(renderChart, 100);
+        }
+
+        function logout() {
+            dashboardPage.classList.add('hidden');
+            landingPage.classList.remove('hidden');
+            landingPage.classList.add('block');
+            
+            window.scrollTo(0, 0);
+            setTimeout(() => {
+                AOS.refreshHard();
+            }, 100);
+        }
+
+        // 7. CHART.JS CONFIGURATION (GRAFIK DASHBOARD UTAMA)
+        function renderChart() {
+            const ctx = document.getElementById('analyticsChart').getContext('2d');
+            if(analyticsChartInstance) { analyticsChartInstance.destroy(); }
+            
+            analyticsChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Februari', 'Maret', 'April', 'Mei'],
+                    datasets: [{
+                        label: 'Minyak Disetor (Liter)',
+                        data: [4.2, 2.8, 4.5, 3.0],
+                        borderColor: '#2E7D32',
+                        backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
